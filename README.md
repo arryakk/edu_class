@@ -43,7 +43,12 @@ Menggunakan pola **Screen - Provider - Repository - Service**:
 - `docs/TASKS.md` — Breakdown task & pembagian anggota kelompok
 - `docs/ai-log/` — Catatan kolaborasi AI per anggota
 
-## Tim Pengembang
+## Rilis APK Android (GitHub Releases)
+- **Tag Rilis:** `v1.0.0`
+- **Halaman Rilis:** https://github.com/arryakk/edu_class/releases/tag/v1.0.0
+- **Unduh Langsung APK:** https://github.com/arryakk/edu_class/releases/download/v1.0.0/EduClass-v1.0.0.apk
+
+## Tim Pengembang (Kelas TRPL 5A)
 - **Ketua:** I Putu Arya Dipta Yudistira (`2455011002`)
 - **Anggota 2:** Putu Rangga Raditya Putra (`2455011007`)
 - **Anggota 3:** Didat Akmal Fatron (`2455011012`)

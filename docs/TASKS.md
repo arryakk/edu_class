@@ -15,4 +15,4 @@
 | T09 | Rekap Nilai Semester & Per Mata Kuliah | Putu Rangga Raditya Putra (2455011007) | `grade_recap_screen.dart`, `academic_repository.dart` | Rata-rata semester & tiap MK serta penjelasan tampil | Done |
 | T10 | Profil, Pengaturan, Notifikasi & Halaman About Tim | Seluruh Anggota | `profile_screen.dart`, `settings_screen.dart`, `notification_screen.dart`, `about_screen.dart` | Dark mode jalan, About muat NIM & nama 3 anggota | Done |
 | T11 | Pengujian Widget & Analisis Kode | Seluruh Anggota | `test/widget_test.dart` | `dart analyze` bersih & `flutter test` lulus | Done |
-| T12 | Kolaborasi GitHub, Rilis APK & PDF Form 1-6 | Seluruh Anggota | `README.md`, GitHub Releases, PDF Worksheet | Commit tiap anggota ada, APK siap pasang di HP | Pending |
+| T12 | Kolaborasi GitHub, Rilis APK & PDF Form 1-6 | Seluruh Anggota | `README.md`, GitHub Releases, PDF Worksheet | Commit tiap anggota ada, APK siap pasang di HP | Done |
