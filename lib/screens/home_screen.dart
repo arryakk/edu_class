@@ -40,13 +40,14 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadQuote();
 
     // Otomatis sinkronkan daftar kelas & status pengumpulan tugas dari server saat HomeScreen dimuat
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final authProv = Provider.of<AuthProvider>(context, listen: false);
       if (authProv.isAuthenticated && authProv.userId.isNotEmpty) {
-        Provider.of<ClassProvider>(context, listen: false)
-            .loadUserClasses(authProv.userId);
-        Provider.of<TaskProvider>(context, listen: false)
-            .syncSubmissions(authProv.userId);
+        final classProv = Provider.of<ClassProvider>(context, listen: false);
+        final taskProv = Provider.of<TaskProvider>(context, listen: false);
+        await classProv.loadUserClasses(authProv.userId);
+        taskProv.syncTasksWithJoinedClasses(classProv.joinedClasses);
+        await taskProv.syncSubmissions(authProv.userId);
       }
     });
   }
@@ -87,13 +88,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return RefreshIndicator(
       onRefresh: () async {
-        await Future.wait([
-          _loadQuote(),
-          if (authProv.userId.isNotEmpty) ...[
-            classProv.loadUserClasses(authProv.userId),
-            taskProv.syncSubmissions(authProv.userId),
-          ],
-        ]);
+        await _loadQuote();
+        if (authProv.userId.isNotEmpty) {
+          await classProv.loadUserClasses(authProv.userId);
+          taskProv.syncTasksWithJoinedClasses(classProv.joinedClasses);
+          await taskProv.syncSubmissions(authProv.userId);
+        }
       },
       color: Colors.indigo,
       child: SingleChildScrollView(
@@ -456,14 +456,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
-                child: const Column(
+                child: Column(
                   children: [
-                    Icon(Icons.assignment_turned_in_outlined,
+                    const Icon(Icons.assignment_turned_in_outlined,
                         size: 40, color: Color(0xFF94A3B8)),
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
                     Text(
-                      'Tidak ada tugas pada kategori ini',
-                      style: TextStyle(
+                      totalClasses == 0
+                          ? 'Belum ada tugas.\nGabung ke kelas terlebih dahulu dengan token kelas.'
+                          : 'Tidak ada tugas pada kategori ini',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
                         inherit: true,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,

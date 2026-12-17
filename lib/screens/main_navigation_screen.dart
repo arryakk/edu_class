@@ -23,13 +23,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final authProv = Provider.of<AuthProvider>(context, listen: false);
       final classProv = Provider.of<ClassProvider>(context, listen: false);
       final taskProv = Provider.of<TaskProvider>(context, listen: false);
 
-      classProv.loadUserClasses(authProv.userId);
-      taskProv.syncSubmissions(authProv.userId);
+      await classProv.loadUserClasses(authProv.userId);
+      taskProv.syncTasksWithJoinedClasses(classProv.joinedClasses);
+      await taskProv.syncSubmissions(authProv.userId);
     });
   }
 

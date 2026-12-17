@@ -174,14 +174,30 @@ void main() {
     );
   });
 
-  testWidgets('HomeScreen updates task status immediately after submission',
+  testWidgets('HomeScreen shows empty tasks before joining class and updates status after submission',
       (tester) async {
     final taskProv = TaskProvider();
+    expect(taskProv.tasks, isEmpty);
+
     await tester.pumpWidget(
       _wrapWithProviders(
         const Scaffold(body: HomeScreen()),
         taskProvider: taskProv,
       ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Belum ada tugas.\nGabung ke kelas terlebih dahulu dengan token kelas.',
+      ),
+      findsOneWidget,
+    );
+
+    taskProv.addTasksForNewClass(
+      'cls-mob-2026',
+      'Pemrograman Mobile - TI 2026',
+      'MOBILE-2026',
     );
     await tester.pumpAndSettle();
 

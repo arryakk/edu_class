@@ -9,28 +9,32 @@ class TaskRepository {
       : _supabaseService = supabaseService ?? SupabaseService();
 
   List<TaskModel> getInitialTasks() {
-    return TaskModel.defaultTasks
-        .map((t) => TaskModel(
-              id: t.id,
-              classId: t.classId,
-              className: t.className,
-              title: t.title,
-              description: t.description,
-              deadline: t.deadline,
-              deadlineDateTime: t.deadlineDateTime,
-              instruction: t.instruction,
-              isSubmitted: t.isSubmitted,
-              submittedAt: t.submittedAt,
-              fileName: t.fileName,
-              fileType: t.fileType,
-              fileUrl: t.fileUrl,
-              localPreviewBytes: t.localPreviewBytes,
-            ))
-        .toList();
+    // Pengguna baru yang belum bergabung ke kelas mana pun tidak memiliki tugas awal.
+    return [];
   }
 
   List<TaskModel> generateTasksForClass(String classId, String className, String classCode) {
-    if (classCode == 'BASDAT-2026') {
+    final normalizedCode = classCode.trim().toUpperCase();
+    if (normalizedCode == 'MOBILE-2026' || classId == 'cls-mob-2026') {
+      return TaskModel.defaultTasks
+          .map((t) => TaskModel(
+                id: t.id,
+                classId: classId,
+                className: className,
+                title: t.title,
+                description: t.description,
+                deadline: t.deadline,
+                deadlineDateTime: t.deadlineDateTime,
+                instruction: t.instruction,
+                isSubmitted: t.isSubmitted,
+                submittedAt: t.submittedAt,
+                fileName: t.fileName,
+                fileType: t.fileType,
+                fileUrl: t.fileUrl,
+                localPreviewBytes: t.localPreviewBytes,
+              ))
+          .toList();
+    } else if (normalizedCode == 'BASDAT-2026') {
       return [
         TaskModel(
           id: 'tugas-basdat-1',
@@ -44,7 +48,7 @@ class TaskRepository {
           isSubmitted: false,
         ),
       ];
-    } else if (classCode == 'JARKOM-2026') {
+    } else if (normalizedCode == 'JARKOM-2026') {
       return [
         TaskModel(
           id: 'tugas-jarkom-1',

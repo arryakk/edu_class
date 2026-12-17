@@ -50,6 +50,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Navigator.pop(ctx);
               Navigator.pop(context); // Close SettingsScreen
               final authProv = Provider.of<AuthProvider>(context, listen: false);
+              final classProv = Provider.of<ClassProvider>(context, listen: false);
+              final taskProv = Provider.of<TaskProvider>(context, listen: false);
+              classProv.clearClasses();
+              taskProv.clearTasks();
               await authProv.logout();
             },
             child: const Text('Ya, Keluar'),
@@ -66,6 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final classProv = Provider.of<ClassProvider>(context, listen: false);
 
     await classProv.loadUserClasses(authProv.userId);
+    taskProv.syncTasksWithJoinedClasses(classProv.joinedClasses);
     await taskProv.syncSubmissions(authProv.userId);
 
     if (mounted) {

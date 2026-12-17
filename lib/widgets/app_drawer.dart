@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/class_provider.dart';
+import '../providers/task_provider.dart';
 import '../screens/about_screen.dart';
 import '../screens/attendance_screen.dart';
 import '../screens/class_list_screen.dart';
@@ -66,6 +67,10 @@ class AppDrawer extends StatelessWidget {
               Navigator.pop(ctx); // Close dialog
               Navigator.pop(context); // Close drawer if open
               final authProv = Provider.of<AuthProvider>(context, listen: false);
+              final classProv = Provider.of<ClassProvider>(context, listen: false);
+              final taskProv = Provider.of<TaskProvider>(context, listen: false);
+              classProv.clearClasses();
+              taskProv.clearTasks();
               await authProv.logout();
             },
             child: const Text('Ya, Keluar'),

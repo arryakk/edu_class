@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import '../models/class_model.dart';
 import '../models/task_model.dart';
 import '../repositories/task_repository.dart';
 
@@ -32,7 +33,50 @@ class TaskProvider extends ChangeNotifier {
     _tasks = _repository.getInitialTasks();
   }
 
+  /// Sinkronkan daftar tugas agar hanya menampilkan tugas dari kelas yang diikuti user.
+  void syncTasksWithJoinedClasses(List<ClassModel> joinedClasses) {
+    if (joinedClasses.isEmpty) {
+      _tasks = [];
+      notifyListeners();
+      return;
+    }
+
+    final joinedIds = joinedClasses.map((c) => c.id).toSet();
+    final existingById = {for (final t in _tasks) t.id: t};
+    final synced = <TaskModel>[];
+
+    for (final cls in joinedClasses) {
+      final generated =
+          _repository.generateTasksForClass(cls.id, cls.name, cls.code);
+      for (final task in generated) {
+        final existing = existingById[task.id];
+        synced.add(existing ?? task);
+      }
+    }
+
+    // Pertahankan tugas kustom lain yang classId-nya masih diikuti
+    for (final t in _tasks) {
+      if (joinedIds.contains(t.classId) && !synced.any((s) => s.id == t.id)) {
+        synced.add(t);
+      }
+    }
+
+    _tasks = synced;
+    notifyListeners();
+  }
+
+  void clearTasks() {
+    _tasks = [];
+    _errorMessage = null;
+    _isLoading = false;
+    notifyListeners();
+  }
+
   Future<void> syncSubmissions(String userId) async {
+    if (_tasks.isEmpty) {
+      notifyListeners();
+      return;
+    }
     try {
       await _repository.syncSubmissionsFromSupabase(userId, _tasks);
       notifyListeners();
@@ -44,7 +88,11 @@ class TaskProvider extends ChangeNotifier {
   void addTasksForNewClass(String classId, String className, String classCode) {
     final newTasks =
         _repository.generateTasksForClass(classId, className, classCode);
-    _tasks.addAll(newTasks);
+    for (final task in newTasks) {
+      if (!_tasks.any((t) => t.id == task.id)) {
+        _tasks.add(task);
+      }
+    }
     notifyListeners();
   }
 
