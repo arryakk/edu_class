@@ -1,6 +1,6 @@
 # Daftar Tugas & Pembagian Anggota (`docs/TASKS.md`)
 
-> Kelompok terdiri dari 3 orang (Kelas TRPL 5A): I Putu Arya Dipta Yudistira (`@arryakk`), Putu Rangga Raditya Putra, dan Didat Akmal Fatron (`@didatfatron`).
+> Kelompok terdiri dari 3 orang (Kelas TRPL 5A): I Putu Arya Dipta Yudistira (`@arryakk`), Putu Rangga Raditya Putra (`@ranggaraditya377`), dan Didat Akmal Fatron (`@didatfatron`).
 
 | ID | Modul / Fitur | Penanggung Jawab | Screen / File Terkait | Kriteria Uji | Status |
 |---|---|---|---|---|---|

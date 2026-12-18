@@ -50,5 +50,5 @@ Menggunakan pola **Screen - Provider - Repository - Service**:
 
 ## Tim Pengembang (Kelas TRPL 5A)
 - **Ketua:** I Putu Arya Dipta Yudistira (`2455011002`) — GitHub: [@arryakk](https://github.com/arryakk)
-- **Anggota 2:** Putu Rangga Raditya Putra (`2455011007`)
+- **Anggota 2:** Putu Rangga Raditya Putra (`2455011007`) — GitHub: [@ranggaraditya377](https://github.com/ranggaraditya377)
 - **Anggota 3:** Didat Akmal Fatron (`2455011012`) — GitHub: [@didatfatron](https://github.com/didatfatron)
