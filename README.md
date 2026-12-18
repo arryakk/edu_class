@@ -49,6 +49,6 @@ Menggunakan pola **Screen - Provider - Repository - Service**:
 - **Unduh Langsung APK:** https://github.com/arryakk/edu_class/releases/download/v1.0.0/EduClass-v1.0.0.apk
 
 ## Tim Pengembang (Kelas TRPL 5A)
-- **Ketua:** I Putu Arya Dipta Yudistira (`2455011002`)
+- **Ketua:** I Putu Arya Dipta Yudistira (`2455011002`) — GitHub: [@arryakk](https://github.com/arryakk)
 - **Anggota 2:** Putu Rangga Raditya Putra (`2455011007`)
-- **Anggota 3:** Didat Akmal Fatron (`2455011012`)
+- **Anggota 3:** Didat Akmal Fatron (`2455011012`) — GitHub: [@didatfatron](https://github.com/didatfatron)
