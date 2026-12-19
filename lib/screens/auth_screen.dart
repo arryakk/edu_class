@@ -12,8 +12,13 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late TabController _tabController;
+  late AnimationController _introController;
+  late Animation<double> _logoFade;
+  late Animation<double> _logoScale;
+  late Animation<double> _cardFade;
+  late Animation<Offset> _cardSlide;
 
   final TextEditingController _loginEmailController = TextEditingController();
   final TextEditingController _loginPasswordController = TextEditingController();
@@ -32,10 +37,39 @@ class _AuthScreenState extends State<AuthScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    _introController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 850),
+    );
+    _logoFade = CurvedAnimation(
+      parent: _introController,
+      curve: const Interval(0.0, 0.65, curve: Curves.easeOut),
+    );
+    _logoScale = Tween<double>(begin: 0.72, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _introController,
+        curve: const Interval(0.0, 0.7, curve: Curves.easeOutBack),
+      ),
+    );
+    _cardFade = CurvedAnimation(
+      parent: _introController,
+      curve: const Interval(0.25, 1.0, curve: Curves.easeOut),
+    );
+    _cardSlide = Tween<Offset>(
+      begin: const Offset(0, 0.12),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _introController,
+        curve: const Interval(0.25, 1.0, curve: Curves.easeOutCubic),
+      ),
+    );
+    _introController.forward();
   }
 
   @override
   void dispose() {
+    _introController.dispose();
     _tabController.dispose();
     _loginEmailController.dispose();
     _loginPasswordController.dispose();
@@ -186,126 +220,146 @@ class _AuthScreenState extends State<AuthScreen>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // App Brand Logo & Title
-                  Container(
-                    width: 84,
-                    height: 84,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.indigo.withValues(alpha: 0.18),
-                          blurRadius: 18,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Image.asset(
-                      'assets/images/logo_mark.png',
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'EduClass',
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF1E293B),
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Ruang Kelas Digital',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF64748B),
+                  // Animated Brand Logo & Title
+                  FadeTransition(
+                    opacity: _logoFade,
+                    child: ScaleTransition(
+                      scale: _logoScale,
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 84,
+                            height: 84,
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(color: const Color(0xFFE2E8F0)),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.indigo.withValues(alpha: 0.18),
+                                  blurRadius: 18,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            child: Image.asset(
+                              'assets/images/logo_mark.png',
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          const Text(
+                            'EduClass',
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF1E293B),
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Ruang Kelas Digital',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF64748B),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 28),
 
-                  // Main Card
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
-                          blurRadius: 16,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        // TabBar (Masuk / Daftar)
-                        Container(
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                  // Animated Main Card & Demo Button
+                  FadeTransition(
+                    opacity: _cardFade,
+                    child: SlideTransition(
+                      position: _cardSlide,
+                      child: Column(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: const Color(0xFFE2E8F0)),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.05),
+                                  blurRadius: 16,
+                                  offset: const Offset(0, 6),
+                                ),
+                              ],
                             ),
-                          ),
-                          child: TabBar(
-                            controller: _tabController,
-                            labelColor: Colors.indigo,
-                            unselectedLabelColor: const Color(0xFF94A3B8),
-                            indicatorColor: Colors.indigo,
-                            indicatorWeight: 3,
-                            labelStyle: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 14,
-                            ),
-                            tabs: const [
-                              Tab(text: 'Masuk (Login)'),
-                              Tab(text: 'Daftar Akun Baru'),
-                            ],
-                          ),
-                        ),
-
-                        // Form content
-                        Padding(
-                          padding: const EdgeInsets.all(24.0),
-                          child: SizedBox(
-                            height: 320,
-                            child: TabBarView(
-                              controller: _tabController,
+                            child: Column(
                               children: [
-                                _buildLoginForm(authProv),
-                                _buildRegisterForm(authProv),
+                                // TabBar (Masuk / Daftar)
+                                Container(
+                                  decoration: const BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                                    ),
+                                  ),
+                                  child: TabBar(
+                                    controller: _tabController,
+                                    labelColor: Colors.indigo,
+                                    unselectedLabelColor: const Color(0xFF94A3B8),
+                                    indicatorColor: Colors.indigo,
+                                    indicatorWeight: 3,
+                                    labelStyle: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 14,
+                                    ),
+                                    tabs: const [
+                                      Tab(text: 'Masuk (Login)'),
+                                      Tab(text: 'Daftar Akun Baru'),
+                                    ],
+                                  ),
+                                ),
+
+                                // Form content
+                                Padding(
+                                  padding: const EdgeInsets.all(24.0),
+                                  child: SizedBox(
+                                    height: 320,
+                                    child: TabBarView(
+                                      controller: _tabController,
+                                      children: [
+                                        _buildLoginForm(authProv),
+                                        _buildRegisterForm(authProv),
+                                      ],
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
 
-                  const SizedBox(height: 20),
+                          const SizedBox(height: 20),
 
-                  // Demo User Button
-                  OutlinedButton.icon(
-                    onPressed: () => authProv.loginAsDemoUser(),
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Colors.indigo, width: 1.5),
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    icon: const Icon(Icons.flash_on_rounded, color: Colors.indigo),
-                    label: const Text(
-                      'Masuk Mode Tamu / Demo Aplikasi',
-                      style: TextStyle(
-                        color: Colors.indigo,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13.5,
+                          // Demo User Button
+                          OutlinedButton.icon(
+                            onPressed: () => authProv.loginAsDemoUser(),
+                            style: OutlinedButton.styleFrom(
+                              side: const BorderSide(color: Colors.indigo, width: 1.5),
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            icon: const Icon(Icons.flash_on_rounded, color: Colors.indigo),
+                            label: const Text(
+                              'Masuk Mode Tamu / Demo Aplikasi',
+                              style: TextStyle(
+                                color: Colors.indigo,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13.5,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

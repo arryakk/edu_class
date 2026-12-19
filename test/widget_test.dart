@@ -53,6 +53,10 @@ Widget _wrapWithProviders(
 void main() {
   testWidgets('EduClass smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(const EduClassApp());
+    expect(find.text('Menyiapkan ruang kelas digital...'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
 
     expect(find.text('EduClass'), findsOneWidget);
     expect(find.text('Ruang Kelas Digital'), findsOneWidget);
