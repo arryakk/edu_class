@@ -336,29 +336,6 @@ class _AuthScreenState extends State<AuthScreen>
                               ],
                             ),
                           ),
-
-                          const SizedBox(height: 20),
-
-                          // Demo User Button
-                          OutlinedButton.icon(
-                            onPressed: () => authProv.loginAsDemoUser(),
-                            style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Colors.indigo, width: 1.5),
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
-                            icon: const Icon(Icons.flash_on_rounded, color: Colors.indigo),
-                            label: const Text(
-                              'Masuk Mode Tamu / Demo Aplikasi',
-                              style: TextStyle(
-                                color: Colors.indigo,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13.5,
-                              ),
-                            ),
-                          ),
                         ],
                       ),
                     ),

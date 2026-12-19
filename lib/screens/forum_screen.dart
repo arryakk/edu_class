@@ -369,7 +369,7 @@ class _ForumScreenState extends State<ForumScreen> {
                           academicProv.forumSyncError ??
                               (academicProv.isForumCloudConnected
                                   ? 'Sinkronisasi Cloud Aktif • Diskusi otomatis terhubung antar perangkat dengan token kelas yang sama.'
-                                  : 'Mode Demo/Lokal • Login dengan akun Supabase agar 2 HP dapat berdiskusi real-time.'),
+                                  : 'Mode Lokal • Login dengan akun Supabase agar diskusi tersinkronisasi antar perangkat.'),
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,

@@ -172,9 +172,9 @@ class AppDrawer extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Text(
-                            authProv.isDemoUser ? 'Demo Mode' : 'Online',
-                            style: const TextStyle(
+                          const Text(
+                            'Online',
+                            style: TextStyle(
                               color: Colors.white,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,

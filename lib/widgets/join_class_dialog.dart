@@ -108,7 +108,7 @@ class JoinClassDialog {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Token demo siap pakai:',
+                'Token kelas tersedia:',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
