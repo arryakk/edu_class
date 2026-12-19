@@ -43,10 +43,11 @@ Menggunakan pola **Screen - Provider - Repository - Service**:
 - `docs/TASKS.md` — Breakdown task & pembagian anggota kelompok
 - `docs/ai-log/` — Catatan kolaborasi AI per anggota
 
-## Rilis APK Android (GitHub Releases)
+## Rilis APK Android (GitHub Releases) & Video Demo
 - **Tag Rilis:** `v1.0.0`
 - **Halaman Rilis:** https://github.com/arryakk/edu_class/releases/tag/v1.0.0
 - **Unduh Langsung APK:** https://github.com/arryakk/edu_class/releases/download/v1.0.0/EduClass-v1.0.0.apk
+- **Video Demo Aplikasi (YouTube):** https://youtu.be/fdbxkKTqKoA
 
 ## Tim Pengembang (Kelas TRPL 5A)
 - **Ketua:** I Putu Arya Dipta Yudistira (`2455011002`) — GitHub: [@arryakk](https://github.com/arryakk)
